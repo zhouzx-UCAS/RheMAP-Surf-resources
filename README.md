@@ -40,11 +40,13 @@ Both supersede the corresponding spheres used in the original [RheMAP-Surf relea
 CIVETNMT has no supplied pial surface. F99 includes only sphere and midthickness
 surfaces. The `sulc` maps contain depth potential function (DPF) fields
 (brain-slam 0.1.2, alpha=0.03). Thickness maps use FreeSurfer with neighborhood
-size 20. CIVETNMT uses twice the white-to-midthickness distance.
+size 20. For CIVETNMT, the midthickness surface was supplied in place of the
+pial surface to FreeSurfer, and the resulting thickness estimates were doubled.
 
 The `cortexmask` maps are consensus masks with `1=cortex` and `0=medial wall`.
-The CIVETNMT and 41k D99 masks were [reconstructed using the original D99 and
-Yerkes19 masks as references](https://github.com/HumanBrainED/RheMAP-Surf/blob/main/preprocessing.md#step-4-harmonized-medial-wall-mask-extraction). The MEBRAINS, NMT2Sym, NMT2Asym, and Yerkes19 masks
+The CIVETNMT and 41k D99 masks were reconstructed using an adaptation of the
+[original RheMAP-Surf harmonization workflow](https://github.com/HumanBrainED/RheMAP-Surf/blob/main/preprocessing.md#step-4-harmonized-medial-wall-mask-extraction),
+with the original D99 and Yerkes19 masks as references. The MEBRAINS, NMT2Sym, NMT2Asym, and Yerkes19 masks
 were copied from [RheMAP-Surf](https://github.com/HumanBrainED/RheMAP-Surf/tree/main/surfaces/medialWallConsensus).
 
 ## Registration and resampling
@@ -81,7 +83,9 @@ it onto the native B sphere.
 Candidates were scored on the target cortex covered by the candidates being
 compared. The composite score rewards agreement in the three cortical features
 and penalizes point-to-point distances to both geometric references (see the [evaluation notebook](evaluation/evaluation.ipynb)). All 24
-selected spheres among the four templates above derive from MSM-aprx, with 11 are based on the original registrations in the same direction, and 13 are derived from the original registrations in the opposite direction. The other 36
+selected spheres among the four templates above derive from MSM-aprx. Of these,
+11 are based on the original same-direction registrations, and 13 were derived
+from the original opposite-direction registrations. The other 36
 directions involve CIVETNMT or 41k D99. They use newly estimated surface
 registrations because those meshes differ geometrically from their corresponding
 volume templates. Selection was done separately for each direction and
